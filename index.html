@@ -1,0 +1,1614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZY Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background: #0b0c10;
+      color: white;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    header {
+      background: #0b0c10;
+      border-top: 1px solid #aaa;
+    }
+
+    .nav {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 45px 80px 35px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand {
+      font-size: 52px;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      font-size: 25px;
+      margin-top: 18px;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .category-bar {
+      background: #18191e;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      overflow-x: auto;
+    }
+
+    .categories {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 38px;
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .categories .active {
+      color: #20bdf5;
+    }
+
+    .page {
+      display: none;
+    }
+
+    body.main-mode #mainPage,
+    body.gallery-mode #galleryPage,
+    body.project-mode #projectPage {
+      display: block;
+    }
+
+    .title-section {
+      text-align: center;
+      padding-top: 75px;
+    }
+
+    .title-section h1 {
+      margin: 0;
+      font-size: 52px;
+      font-weight: 900;
+    }
+
+    .artwork {
+      max-width: 1340px;
+      margin: 35px auto 80px;
+      padding: 0 80px;
+    }
+
+    .artwork img {
+      width: 100%;
+      display: block;
+      cursor: pointer;
+    }
+
+    .image-label {
+      margin: 18px 0 0;
+      text-align: center;
+      color: #c9c9c9;
+      font-size: 22px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      background: #0b0c10;
+    }
+
+    .gallery-card {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+      border: 1px solid #111;
+      background: #111;
+      cursor: pointer;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+
+    .gallery-title {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 45px 20px 24px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent);
+      color: white;
+      font-size: 22px;
+      font-weight: 900;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .gallery-card:hover img {
+      filter: brightness(55%);
+      transform: scale(1.04);
+    }
+
+    .gallery-card:hover .gallery-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .empty-gallery {
+      padding: 90px 30px;
+      text-align: center;
+      color: #c9c9c9;
+      font-size: 22px;
+    }
+
+    .project-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 70px 40px 90px;
+      text-align: center;
+    }
+
+    .back-button {
+      display: inline-block;
+      margin-bottom: 45px;
+      color: #20bdf5;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .project-title {
+      margin: 0 0 20px;
+      font-size: 52px;
+      font-weight: 900;
+    }
+
+    .project-description {
+      max-width: 900px;
+      margin: 0 auto 55px;
+      color: #f2f2f2;
+      font-size: 22px;
+      line-height: 1.65;
+      font-weight: 400;
+      text-align: left;
+    }
+
+    .project-description strong {
+      color: white;
+      font-weight: 900;
+    }
+
+    .project-artwork {
+      margin-bottom: 65px;
+    }
+
+    .project-artwork img {
+      max-width: 100%;
+      max-height: 820px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .project-video {
+      max-width: 100%;
+      max-height: 820px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      background: black;
+    }
+
+    .project-caption {
+      margin: 18px 0 0;
+      text-align: center;
+      color: #c9c9c9;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .side-project-arrow {
+      position: fixed;
+      top: 55%;
+      transform: translateY(-50%);
+      font-size: 72px;
+      color: rgba(255, 255, 255, 0.75);
+      z-index: 80;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .side-project-arrow:hover {
+      color: white;
+    }
+
+    .left-project {
+      left: 40px;
+    }
+
+    .right-project {
+      right: 40px;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 42px;
+      bottom: 42px;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #999;
+      color: white;
+      border: none;
+      font-size: 34px;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .back-to-top:hover {
+      background: #b8b8b8;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 85vw;
+      max-height: 85vh;
+    }
+
+    .lightbox-content img {
+      max-width: 85vw;
+      max-height: 85vh;
+      object-fit: contain;
+      display: block;
+      border: 6px solid black;
+    }
+
+    .counter {
+      position: absolute;
+      top: -35px;
+      right: 0;
+      font-size: 18px;
+      color: white;
+    }
+
+    .close {
+      position: absolute;
+      top: -35px;
+      right: -35px;
+      font-size: 34px;
+      color: white;
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 70px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      opacity: 0.8;
+    }
+
+    .arrow:hover,
+    .close:hover {
+      opacity: 0.6;
+    }
+
+    .left {
+      left: 40px;
+    }
+
+    .right {
+      right: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        padding: 35px 30px 28px;
+      }
+
+      .brand {
+        font-size: 36px;
+      }
+
+      .subtitle {
+        font-size: 20px;
+      }
+
+      .categories {
+        justify-content: flex-start;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-card {
+        height: 230px;
+      }
+
+      .title-section h1,
+      .project-title {
+        font-size: 36px;
+      }
+
+      .project-description {
+        font-size: 18px;
+      }
+
+      .artwork,
+      .project-section {
+        padding-left: 25px;
+        padding-right: 25px;
+      }
+
+      .side-project-arrow {
+        display: none;
+      }
+
+      .back-to-top {
+        width: 56px;
+        height: 56px;
+        right: 22px;
+        bottom: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body class="main-mode">
+  <header>
+    <nav class="nav">
+      <div>
+        <a class="brand" onclick="showMain()">Zhang ZhiYun</a>
+        <div class="subtitle">Concept Artist / Illustrator</div>
+      </div>
+
+      <div class="nav-links">
+        <a onclick="showMain()">Home</a>
+        <a href="#">Resume</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="category-bar">
+    <div class="categories">
+      <a id="mainLink" class="active" onclick="showMain()">Main</a>
+      <a id="allLink" onclick="showAll()">ALL</a>
+      <a id="environmentLink" onclick="showEnvironment()">ENVIRONMENT</a>
+      <a id="modelingLink" onclick="showModeling()">3D MODELING AND TEXTURING</a>
+      <a id="characterLink" onclick="showCharacter()">CHARACTER AND HUMAN</a>
+      <a id="xieyiLink" onclick="showXieyi()">XIEYI</a>
+    </div>
+  </section>
+
+  <main id="mainPage" class="page">
+    <section class="title-section">
+      <h1>2D environment freelance works</h1>
+    </section>
+
+    <section class="artwork">
+      <img onclick="openMainLightbox(0)" src="https://cdnb.artstation.com/p/assets/images/images/099/135/109/large/zhang-zhiyun-image-20260518101604-262-10.jpg?1779070839" alt="Grocery Store artwork">
+      <p class="image-label">Grocery Store</p>
+    </section>
+
+    <section class="artwork">
+      <img onclick="openMainLightbox(1)" src="https://cdna.artstation.com/p/assets/images/images/099/135/110/large/zhang-zhiyun-image-20260518101603-261-10.jpg?1779070656" alt="Restaurant artwork">
+      <p class="image-label">Restaurant</p>
+    </section>
+
+    <section class="artwork">
+      <img onclick="openMainLightbox(2)" src="https://cdnb.artstation.com/p/assets/images/images/099/135/111/large/zhang-zhiyun-image-20260518101602-260-10.jpg?1779070660" alt="RV artwork">
+      <p class="image-label">RV</p>
+    </section>
+
+    <section class="artwork">
+      <img onclick="openMainLightbox(3)" src="https://cdna.artstation.com/p/assets/images/images/099/135/112/large/zhang-zhiyun-image-20260518101601-259-10.jpg?1779070663" alt="House artwork">
+      <p class="image-label">House</p>
+    </section>
+  </main>
+
+  <main id="galleryPage" class="page">
+    <section class="gallery" id="gallery"></section>
+    <section class="empty-gallery" id="emptyGallery" style="display: none;">
+      No projects added to this category yet.
+    </section>
+  </main>
+
+  <main id="projectPage" class="page">
+    <span class="side-project-arrow left-project" onclick="openPreviousProject()">‹</span>
+    <span class="side-project-arrow right-project" onclick="openNextProject()">›</span>
+
+    <section class="project-section">
+      <a class="back-button" id="backButton" onclick="showCurrentGallery()">← Back to ALL</a>
+      <h1 class="project-title" id="projectTitle"></h1>
+      <p class="project-description" id="projectDescription"></p>
+      <div id="projectImages"></div>
+    </section>
+  </main>
+
+  <button class="back-to-top" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</button>
+
+  <div class="lightbox" id="lightbox">
+    <span class="arrow left" onclick="previousLightboxImage()">‹</span>
+
+    <div class="lightbox-content">
+      <div class="counter" id="counter">image 1 of 1</div>
+      <span class="close" onclick="closeLightbox()">×</span>
+      <img id="lightbox-img" src="" alt="Expanded artwork">
+    </div>
+
+    <span class="arrow right" onclick="nextLightboxImage()">›</span>
+  </div>
+
+  <script>
+    const projects =  [
+        {
+          title: "2D Environment Freelance Work",
+          categories:[],
+          description:
+            "A collection of freelance 2D environment artworks exploring interior spaces, props, and stylised scene design.",
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/099/135/109/20260517212039/smaller_square/zhang-zhiyun-image-20260518101604-262-10.jpg?1779070839",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/099/135/109/large/zhang-zhiyun-image-20260518101604-262-10.jpg?1779070839",
+              caption: "Grocery Store",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/099/135/110/large/zhang-zhiyun-image-20260518101603-261-10.jpg?1779070656",
+              caption: "Restaurant",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/099/135/111/large/zhang-zhiyun-image-20260518101602-260-10.jpg?1779070660",
+              caption: "RV",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/099/135/112/large/zhang-zhiyun-image-20260518101601-259-10.jpg?1779070663",
+              caption: "House",
+            },
+          ],
+        },
+        {
+          title: "Cake³ Game",
+          categories:["environment"],
+          description:
+            "A multiplayer party game project designed for PS5 as my Final Year Project. I worked mainly on the environment design, visual pop-up indicators and the House Game section.",
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/094/354/170/20251208104211/smaller_square/zhang-zhiyun-2025-12-08-002929.jpg?1765212132",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/094/354/170/large/zhang-zhiyun-2025-12-08-002929.jpg?1765212132",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/159/medium/zhang-zhiyun-2025-12-08-002953.webp?1765211727",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/155/medium/zhang-zhiyun-2025-12-08-003012.webp?1765211723",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/165/medium/zhang-zhiyun-2025-12-08-002941.webp?1765211733",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/094/354/298/medium/zhang-zhiyun-2025-12-09-003938.webp?1765211989",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/303/medium/zhang-zhiyun-2025-12-09-003931.webp?1765211993",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/323/original/zhang-zhiyun-final-victory-tiramius.gif?1765212027",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/094/354/304/medium/zhang-zhiyun-2025-12-09-003924.webp?1765211997",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/094/354/326/original/zhang-zhiyun-gamestart.gif?1765212032",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/307/medium/zhang-zhiyun-2025-12-09-003918.webp?1765212001",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/327/original/zhang-zhiyun-final-victory-strawberry.gif?1765212037",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/309/large/zhang-zhiyun-2025-12-09-003911.webp?1765212005",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/094/354/330/original/zhang-zhiyun-final-victory-lemon.gif?1765212044",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/094/354/310/large/zhang-zhiyun-2025-12-09-003902.webp?1765212009",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/331/original/zhang-zhiyun-final-victory-cookie.gif?1765212049",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/094/354/313/large/zhang-zhiyun-2025-12-09-003850.webp?1765212013",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/094/354/334/original/zhang-zhiyun-cake3-logo-ani.gif?1765212054",
+            },
+          ],
+        },
+        {
+          title: "Chinese Style City WIP",
+          categories:["environment"],
+          description: `
+            <strong>Chinese Culture-Based Modern City</strong><br>
+            A city where the past meets the future.<br>
+            As technology continues to progress, people continue to preserve their culture and traditions.<br><br>
+
+            <strong>Inspiration:</strong><br>
+            I was inspired by how old towns and traditional Chinese-style buildings are preserved and developed into modern business districts.<br>
+            However, many of these districts have become overly commercialized and no longer retain their original traditional elegance.<br>
+            At the same time, newly built commercial ancient-style districts have their own unique charm, with modern commercial elements beautifully integrated into ancient-style architecture.<br><br>
+            <em>How can we better balance development with the preservation of cultural heritage?</em>
+          `,
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/090/850/992/20250813083908/smaller_square/zhang-zhiyun-beauty-render-day.jpg?1755092348",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/850/992/medium/zhang-zhiyun-beauty-render-day.jpg?1755092348",
+              caption: "Day Time Beauty Render",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/850/979/medium/zhang-zhiyun-rander-sunset.webp?1755091949",
+              caption: "Sunset Time Beauty Render",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/850/989/medium/zhang-zhiyun-rander-night.webp?1755091964",
+              caption: "Night Time Beauty Render",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/850/998/medium/zhang-zhiyun-base-render-color.webp?1755091992",
+              caption: "Base Rendering",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/851/001/medium/zhang-zhiyun-base-color1.webp?1755091999",
+              caption: "Base v1.0 Rendering",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/850/994/medium/zhang-zhiyun-beauty-render-day-vaule.webp?1755091982",
+              caption: "Day Value",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/850/978/medium/zhang-zhiyun-rander-night-vaule.webp?1755091944",
+              caption: "Night Value",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/850/986/medium/zhang-zhiyun-value-study.webp?1755091959",
+              caption: "Secondary Value",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/758/491/medium/zhang-zhiyun-screenshot-2025-06-05-143630.jpg?1749105414",
+              caption: "Base Value Study",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/758/375/medium/zhang-zhiyun-screenshot-2025-06-05-142916.jpg?1749104996",
+              caption: "Detail Line Draft",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/851/195/medium/zhang-zhiyun-7c49d376c375028e73fabe6d32575b93.webp?1755092531",
+              caption: "Design Exploration",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/851/197/medium/zhang-zhiyun-649c4652702a68eae5a3dc02670f2968.webp?1755092534",
+              caption: "Notan",
+            },
+          ],
+        },
+        {
+          title: "Chinese Style Art Room",
+          categories:["environment"],
+          description: `<strong>OC Art Room Concept Art — Neo-Hui Chinese Style</strong><br>
+           This concept art presents a personal dream art room inspired by Neo-Hui Chinese aesthetics. The space blends classical landscape views, traditional art tools, and modern creative equipment into one harmonious environment.<br>
+           Carefully divided zones support painting, crafting, and digital work, allowing the room to function as both a peaceful studio and a practical workspace. The overall layout encourages focus, balance, and creative flow.<br>
+           Combining cultural depth with contemporary design, this art room reflects a seamless connection between tradition, personal expression, and modern creativity.<br>
+           <strong>Inspiration:</strong><br>
+           Inspired by my personal dream art room, featuring my favourite game-related products and creative tools.`,
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/091/349/737/smaller_square/zhang-zhiyun-image-2025-08-30-182903-625.webp?1756549805",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/091/349/737/medium/zhang-zhiyun-image-2025-08-30-182903-625.webp?1756549805",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/848/894/medium/zhang-zhiyun-c49caceb96bb05e3c8d96926d91224e0.webp?1755087207",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/091/349/733/medium/zhang-zhiyun-image-2025-08-30-182924-007.webp?1756549794",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/853/640/medium/zhang-zhiyun-artroom-outline.jpg?1752132295",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/041/146/medium/zhang-zhiyun-screenshot-2025-05-15-143636.jpg?1747291705",
+            },
+          ],
+        },
+        {
+          title: "MRT Building",
+          categories:[],
+          description: `<strong>Traditional Chinese-Style Train Station Concept Art</strong><br>
+            This concept art reimagines a modern train station within the form of a traditional Chinese-style building. The design combines old architectural elements with modern technological functions, creating a space where heritage and progress coexist.<br>
+            While the station serves as a functional transportation hub, its traditional structure reflects the importance of preserving culture and identity in a rapidly developing world.<br>
+            The concept explores how modern technology can be integrated into historical aesthetics, showing a balance between innovation, tradition, and cultural continuity.`,
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/090/851/656/smaller_square/zhang-zhiyun-2025-08-13-214849.webp?1755093354",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/851/656/medium/zhang-zhiyun-2025-08-13-214849.webp?1755093354",
+              caption: "MRT Building Front View",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/851/664/medium/zhang-zhiyun-2025-08-13-214940.webp?1755093361",
+              caption: "Side View 1",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/851/670/medium/zhang-zhiyun-2025-08-13-215037.webp?1755093367",
+              caption: "Side View 2",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/851/672/medium/zhang-zhiyun-2025-08-13-215148.webp?1755093371",
+              caption: "Third Person in Game View 1 (Far)",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/851/651/medium/zhang-zhiyun-2025-08-13-215437.webp?1755093348",
+              caption: "Third Person in Game View 2 (Close)",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/851/765/medium/zhang-zhiyun-mrt.webp?1755093556",
+              caption: "Concept Design 3 Point View",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/090/852/056/medium/zhang-zhiyun-texture.webp?1755094056",
+              caption: "Texture Map",
+            },
+          ],
+        },
+        {
+          title: "Texture Drawings and Practices",
+          categories:["modeling"],
+          description: `<strong>Texture Studies</strong><br>
+            A series of texture studies exploring different surfaces and objects through colour, line, value, and shape.<br>
+            This practice focuses on observing how materials can be represented visually, using a range of marks, tones, and forms to capture texture, depth, and surface quality. It reflects an exploration of visual language and material expression through traditional art fundamentals.`,
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/087/320/283/smaller_square/zhang-zhiyun-20240322174345.jpg?1745481121",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/320/283/medium/zhang-zhiyun-20240322174345.jpg?1745481121",
+              caption: "Texture Practice (Procreate)",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/320/300/medium/zhang-zhiyun-20240322174346.jpg?1745481145",
+              caption: "Skull Sketch (Procreate)",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/320/303/medium/zhang-zhiyun-20240324183138.jpg?1745481151",
+              caption: "Line Sketch Practice (Procreate)",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/320/309/medium/zhang-zhiyun-20240322174412.jpg?1745481174",
+              caption: "Sketch Practice (Procreate)",
+            },
+          ],
+        },
+        {
+          title: "Game Level Map",
+          categories:["environment"],
+          description: `<strong>Among Us Style Game Map — Original Concept</strong><br>
+           This original concept explores a game map inspired by the social deduction style of <em>Among Us</em>. The design focuses on creating a playful and interactive environment with clear pathways, functional rooms, and engaging spaces for player movement and gameplay.<br>
+           The map is developed with attention to layout, navigation, and visual storytelling, allowing each area to support both exploration and game mechanics. It reflects an interest in level design, world-building, and creating enjoyable multiplayer experiences.`,
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/089/915/698/smaller_square/zhang-zhiyun-20250712214321.jpg?1752327847",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/915/698/medium/zhang-zhiyun-20250712214321.jpg?1752327847",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/915/700/medium/zhang-zhiyun-20250712214331.jpg?1752327851",
+            },
+          ],
+        },
+        {
+          title: "Beyond the Sea",
+          categories:["environment"],
+          description: `<strong>Cultural City Skyline Concept Art</strong><br>
+                This concept art presents a city skyline that combines landmark buildings from Singapore and Shanghai, China. The composition explores the contrast between traditional architecture and modern urban development.<br>
+                Older buildings often carry stronger cultural characteristics, making their history and identity easier to recognise. While modern buildings have their own unique designs, their connection to a specific place may not always be immediately clear to viewers who are less familiar with architecture.<br>
+                Through this skyline, the work reflects on how cultural identity can be preserved and expressed within rapidly modernising cities.`,
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/087/319/626/smaller_square/zhang-zhiyun-202403221728421.jpg?1745479464",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/319/626/smaller_square/zhang-zhiyun-202403221728421.jpg?1745479464",
+              caption: "Beyond the Sea",
+            },
+          ],
+        },
+        {
+          title: "Environment Sketches and Concepts",
+          categories:["environment"],
+          description: `<strong>Environment Pencil Sketches</strong><br>
+           A collection of environment pencil sketches exploring atmosphere, perspective, lighting, value, shape, and texture through both imaginative and observational drawing.<br><br>
+           <strong>Magical House</strong><br>
+           An imaginative environment sketch featuring a witch living in an abandoned house who receives a letter from Hogwarts. The piece explores storytelling, mood, and fantasy-inspired architecture.<br><br>
+           <strong>Kitchen & Corridor</strong><br>
+           A real-life observational sketch study focusing on value, light, shapes, and textures. This piece captures everyday interior spaces through careful observation and traditional pencil techniques.<br><br>
+           <strong>Bridge</strong><br>
+           A photo-based sketch study exploring perspective, structure, and value. The drawing focuses on depth, spatial arrangement, and architectural form.`,
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/090/850/043/20250813080012/smaller_square/zhang-zhiyun-e960ca9cedfd02f9321ea1b112f1d1db.jpg?1755090012",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/850/043/medium/zhang-zhiyun-e960ca9cedfd02f9321ea1b112f1d1db.jpg?1755090012",
+              caption: "Magical house - A3",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/319/989/medium/zhang-zhiyun-20240322173914.jpg?1745480350",
+              caption: "Kitchen - A4",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/319/995/medium/zhang-zhiyun-20240322173908.jpg?1745480385",
+              caption: "Corridor - A4",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/320/048/medium/zhang-zhiyun-20240324152749.jpg?1745480489",
+              caption: "Bridge - A4",
+            },
+          ],
+        },
+        {
+          title: "Steampunk - Base Color Concept",
+          categories:["environment"],
+          description: `<strong>Steampunk Harbor Town Concept Art</strong><br>
+            This concept art presents a whimsical steampunk harbor town set beneath a soft purple sky. Along the icy shore, a steam-powered pirate ship with teal sails and a skull emblem is docked, adding a sense of adventure and mystery to the scene.<br>
+            The town is filled with mechanical buildings, turning gears, and smoking chimneys, blending industrial steampunk elements with a playful, cartoon-inspired aesthetic.<br>
+            Through its imaginative setting and gear-driven world, the artwork captures a sense of curiosity, exploration, and fantasy.`,
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/087/519/785/20250518054916/smaller_square/zhang-zhiyun-pupler-steampuck-priate.jpg?1747565356",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/519/785/medium/zhang-zhiyun-pupler-steampuck-priate.jpg?1747565356",
+              caption: "Final Concept",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/288/703/medium/zhang-zhiyun-zhang-zhiyun-intor-basic-color.jpg?1747902043",
+              caption: "Interior Concept (Base Color)",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/147/546/medium/zhang-zhiyun-final-value.jpg?1747573848",
+              caption: "Final Value",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/147/536/medium/zhang-zhiyun-color-study.jpg?1747573831",
+              caption: "Color Study",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/289/053/medium/zhang-zhiyun-screenshot-2025-05-22-162816.jpg?1747902717",
+              caption: "Environment Outline",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/288/712/medium/zhang-zhiyun-zhang-zhiyun-intor-outline.jpg?1747902052",
+              caption: "Interior Concept Outline",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/147/659/medium/zhang-zhiyun-envirnoment-exploration.jpg?1747574123",
+              caption: "Environment Exploration",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/145/178/medium/zhang-zhiyun-value-study.jpg?1747568048",
+              caption: "Value study",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/147/553/medium/zhang-zhiyun-environment-notan.jpg?1747573862",
+              caption: "Notan ideation",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/288/714/medium/zhang-zhiyun-zhang-zhiyun-furniture-exploration-shilhouettes.jpg?1747902058",
+              caption: "Interior Furniture Exploration",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/147/633/medium/zhang-zhiyun-silhouettes-house.jpg?1747574041",
+              caption: "House Silhouettes",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/147/657/medium/zhang-zhiyun-ship-explorationn.jpg?1747574116",
+              caption: "Ship Exploration",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/147/635/medium/zhang-zhiyun-silhouettes-ship.jpg?1747574046",
+              caption: "Ship Silhouettes",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/288/705/medium/zhang-zhiyun-zhang-zhiyun-intor-ideation.jpg?1747902048",
+              caption: "Interior Ideation",
+            },
+          ],
+        },
+        {
+          title: "Meetmat Texturing",
+          categories:["modeling"],
+          description: `<strong>Diver Meetmat — Texturing Concept</strong><br>
+            This work explores the texturing of Diver Meetmat, a character set within the haunting interior of a submarine. Inspired by forgotten deep-sea explorers aboard a derelict vessel lost to time, the design reflects a sense of mystery, isolation, and underwater adventure.<br>
+            His rusted diving suit and aged helmet suggest years spent beneath immense pressure, surrounded by darkness and silence. Once a companion to a crew searching for hidden civilizations in the ocean’s abyss, Diver Meetmat now remains as a relic of a forgotten journey.<br>
+            Through texture, material detail, and visual storytelling, this piece captures echoes of exploration, mystery, and the haunting beauty of the deep sea.<br><br>
+            <strong>Inspiration:</strong><br>
+            Inspired by abandoned submarines, deep-sea exploration, and the idea of lost adventurers preserved by time.`,
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/088/508/726/smaller_square/zhang-zhiyun-2025-05-29-041012.jpg?1748463142",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/508/726/medium/zhang-zhiyun-2025-05-29-041012.jpg?1748463142",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/508/724/medium/zhang-zhiyun-2025-05-29-041055.jpg?1748463139",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/508/446/medium/zhang-zhiyun-beauty-render-1.jpg?1748462656",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/508/454/medium/zhang-zhiyun-beauty-render-2.jpg?1748462664",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/508/461/medium/zhang-zhiyun-beauty-render-5.jpg?1748462673",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/508/468/medium/zhang-zhiyun-beauty-render3.jpg?1748462680",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/508/477/medium/zhang-zhiyun-beauty-render-4.jpg?1748462686",
+            },
+          ],
+        },
+        {
+          title: "Kamisato Ayato",
+          categories:["character"],
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/088/041/352/smaller_square/zhang-zhiyun-screenshot-2025-05-15-145431.jpg?1747292141",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/041/352/medium/zhang-zhiyun-screenshot-2025-05-15-145431.jpg?1747292141",
+            },
+          ],
+        },
+        {
+          title: "Asaba Harumasa",
+          categories:["character","modeling"],
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/087/520/361/smaller_square/zhang-zhiyun-.jpg?1746005582",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/520/361/medium/zhang-zhiyun-.jpg?1746005582",
+            },
+          ],
+        },
+        {
+          title: "H.S.O.S.6 (ZZZ_Hollow Special Operation Section 6)",
+          categories:["character","xieyi"],
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/087/318/733/smaller_square/zhang-zhiyun-screenshot-2025-04-24-143841.jpg?1745477154",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/318/733/medium/zhang-zhiyun-screenshot-2025-04-24-143841.jpg?1745477154",
+              caption: "Asaba Harumasa (ZZZ)",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/318/836/medium/zhang-zhiyun-screenshot-2025-04-24-144815.jpg?1745477542",
+              caption: "Hoshimi Miyabi (ZZZ)",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/318/859/medium/zhang-zhiyun-screenshot-2025-04-24-144916.jpg?1745477656",
+              caption: "Soukaku (ZZZ)",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/318/863/medium/zhang-zhiyun-screenshot-2025-04-24-144851.jpg?1745477664",
+              caption: "Tsukishiro Yanagi (ZZZ)",
+            },
+          ],
+        },
+        {
+          title: "Food",
+          categories:["modeling"],
+          description: `<strong>Food Drawing Practices</strong><br>
+                A series of food drawing studies exploring form, colour, texture, and visual presentation.<br>
+                These practices focus on observing different food items and translating their shapes, details, and surface qualities through drawing. Through the use of line, value, and colour, the studies aim to capture the appearance, texture, and appeal of food while strengthening observational and rendering skills.`,
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/087/320/102/smaller_square/zhang-zhiyun-20240322172823.jpg?1745480665",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/320/102/medium/zhang-zhiyun-20240322172823.jpg?1745480665",
+              caption: `Zongzi - Sticky Rice Dumpling<br>
+                    This is traditionally eaten during Duanwu Festival, and commonly known as "Dragon Boat Festival".`,
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/320/109/medium/zhang-zhiyun-20240322174335.jpg?1745480677",
+              caption: "Chicken Rice",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/320/113/medium/zhang-zhiyun-20240322174428.jpg?1745480685",
+              caption: "Hot Pot",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/320/117/medium/zhang-zhiyun-20240324183020.jpg?1745480690",
+              caption: "Pear",
+            },
+          ],
+        },
+        {
+          title: "Game Controller",
+          categories:["modeling"],
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/089/558/087/smaller_square/zhang-zhiyun-side.jpg?1751300227",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/089/558/087/medium/zhang-zhiyun-side.jpg?1751300227",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/558/096/medium/zhang-zhiyun-front.jpg?1751300239",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/088/758/722/medium/zhang-zhiyun-screenshot-2025-06-05-144701.jpg?1749106208",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/758/657/medium/zhang-zhiyun-front.jpg?1749105938",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/758/655/medium/zhang-zhiyun-bottom.jpg?1749105935",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/758/739/medium/zhang-zhiyun-screenshot-2025-06-05-145034.jpg?1749106259",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/758/767/medium/zhang-zhiyun-screenshot-2025-06-05-145210.jpg?1749106382",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/089/558/101/medium/zhang-zhiyun-game-contoller-model-standardsurface1-texture-map.jpg?1751300243",
+            },
+          ],
+        },
+        {
+          title: "Game UI & Logo Design",
+          categories:[],
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/089/920/804/smaller_square/zhang-zhiyun-20250712215506.jpg?1752342837",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/920/804/medium/zhang-zhiyun-20250712215506.jpg?1752342837",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/089/920/809/medium/zhang-zhiyun-20250713015344.jpg?1752342846",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/089/920/807/medium/zhang-zhiyun-20250712215509.jpg?1752342840",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/920/808/medium/zhang-zhiyun-20250712215513.jpg?1752342843",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/920/796/medium/zhang-zhiyun-20250712215444.jpg?1752342827",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/920/802/medium/zhang-zhiyun-20250712215503.jpg?1752342834",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/920/798/medium/zhang-zhiyun-20250712215459.jpg?1752342830",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/089/920/821/large/zhang-zhiyun-20250712215539.jpg?1752342888",
+            },
+          ],
+        },
+        {
+          title: "Ling Sha Facsimile",
+          categories:["character","xieyi"],
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/087/519/888/20250430041909/smaller_square/zhang-zhiyun-29-9-24-2-10-24.jpg?1746004749",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/519/888/medium/zhang-zhiyun-29-9-24-2-10-24.jpg?1746004749",
+            },
+          ],
+        },
+        {
+          title: "Jiao Qiu",
+          categories:["character","xieyi"],
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/087/535/535/smaller_square/zhang-zhiyun-.jpg?1746035478",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/535/535/medium/zhang-zhiyun-.jpg?1746035478",
+            },
+          ],
+        },
+        {
+          title: "Asaba Harumasa",
+          categories:[],
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/087/520/258/20250430043007/smaller_square/zhang-zhiyun-.jpg?1746005407",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/520/258/medium/zhang-zhiyun-.jpg?1746005407",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/520/260/medium/zhang-zhiyun-.jpg?1746005400",
+            },
+          ],
+        },
+        {
+          title: "Aquarius — Original Character Concept",
+          categories:["character"],
+          description: `Name: Aquarius<br>
+            Art style: ZENLESS ZONE ZERO (ZZZ)<br>
+            Age: 10-15<br>
+            Personality: Innovative and eccentric. Aquarius is forward-thinking and values individuality. She often challenges the status quo and is passionate about social causes. Her unconventional approach to life can make her seem aloof or detached from reality.<br>
+            Occupation: Student or Social Activist.`,
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/088/289/107/smaller_square/zhang-zhiyun-screenshot-2025-05-22-162838.jpg?1747902841",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/088/289/107/medium/zhang-zhiyun-screenshot-2025-05-22-162838.jpg?1747902841",
+            },
+            {
+              type: "video",
+              src: "https://cdn.artstation.com/p/video_sources/002/726/471/dx2210-233971r-zhangzhiyun-a1-charanim-full-body.mp4",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/520/129/medium/zhang-zhiyun-screenshot-2025-04-30-172622.jpg?1746005186",
+            },
+          ],
+        },
+        {
+          title: "Aventurine - Abstract",
+          categories:["character"],
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/087/519/827/smaller_square/zhang-zhiyun-13-4-24-11-5-24.jpg?1746004511",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/519/827/medium/zhang-zhiyun-13-4-24-11-5-24.jpg?1746004511",
+            },
+          ],
+        },
+        {
+          title: "Character Design",
+          categories:["character"],
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/087/320/366/smaller_square/zhang-zhiyun-233971r-zhang-zhiyun-dpaint-a1b-final.jpg?1745481359",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/320/366/medium/zhang-zhiyun-233971r-zhang-zhiyun-dpaint-a1b-final.jpg?1745481359",
+            },
+          ],
+        },
+        {
+          title: "Human Real Life Sketching",
+          categories:["character"],
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/087/515/842/20250430012744/smaller_square/zhang-zhiyun-202403221739031.jpg?1745994464",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/515/842/20250430012744/smaller_square/zhang-zhiyun-202403221739031.jpg?1745994464",
+              caption: "Human Real Life Sketching",
+            },
+          ],
+        },
+        {
+          title: "Human Speed Sketch",
+          categories:[],
+          description: `A collection of human figure speed sketches focused on gesture, proportion, movement, and form. These studies explore the human body through quick observation and expressive line work, helping to improve drawing confidence, anatomy understanding, and visual rhythm.<br>
+          Some of the works are master studies based on pieces by Chinese artist Mr. Chen YuXian, created for learning and practice purposes. Through these studies, I explored his approach to figure drawing, line control, and expressive character poses.`,
+          thumb:
+            "https://cdna.artstation.com/p/assets/images/images/087/518/700/20250430033900/smaller_square/zhang-zhiyun-screenshot-2025-04-30-163150.jpg?1746002340",
+          images: [
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/700/medium/zhang-zhiyun-screenshot-2025-04-30-163150.jpg?1746002340",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/712/medium/zhang-zhiyun-screenshot-2025-04-30-162107.jpg?1746002217",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/518/687/medium/zhang-zhiyun-screenshot-2025-04-30-162830.jpg?1746002180",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/680/medium/zhang-zhiyun-screenshot-2025-04-30-162617.jpg?1746002165",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/686/medium/zhang-zhiyun-screenshot-2025-04-30-162753.jpg?1746002177",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/698/medium/zhang-zhiyun-screenshot-2025-04-30-163050.jpg?1746002193",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/704/medium/zhang-zhiyun-screenshot-2025-04-30-163315.jpg?1746002202",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/718/medium/zhang-zhiyun-screenshot-2025-04-30-162302.jpg?1746002231",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/706/medium/zhang-zhiyun-screenshot-2025-04-30-163418.jpg?1746002206",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/518/709/medium/zhang-zhiyun-screenshot-2025-04-30-163455.jpg?1746002209",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/087/518/720/large/zhang-zhiyun-screenshot-2025-04-30-162325.jpg?1746002233",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/518/711/large/zhang-zhiyun-screenshot-2025-04-30-162048.jpg?1746002213",
+            },
+          ],
+        },
+        {
+          title: "Maya No Texture Modelling",
+          categories:["modeling"],
+          thumb:
+            "https://cdnb.artstation.com/p/assets/images/images/090/194/109/smaller_square/zhang-zhiyun-20240322174348.jpg?1753195761",
+          images: [
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/090/194/109/medium/zhang-zhiyun-20240322174348.jpg?1753195761",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/519/271/large/zhang-zhiyun-back-right.jpg?1746003267",
+            },
+            {
+              src: "https://cdnb.artstation.com/p/assets/images/images/087/519/277/large/zhang-zhiyun-back-left.jpg?1746003272",
+            },
+            {
+              src: "https://cdna.artstation.com/p/assets/images/images/089/558/256/large/zhang-zhiyun-front.jpg?1751300463",
+            },
+          ],
+        },
+        {
+            title:"Food Cart",
+            categories:["modeling"],
+            thumb:"https://cdnb.artstation.com/p/assets/images/images/089/558/385/smaller_square/zhang-zhiyun-zhang-zhiyun-1.jpg?1751300615",
+            images:[
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/089/558/385/large/zhang-zhiyun-zhang-zhiyun-1.jpg?1751300615"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/089/558/387/large/zhang-zhiyun-zhang-zhiyun-2.jpg?1751300617"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/089/558/384/large/zhang-zhiyun-zhang-zhiyun-3.jpg?1751300612"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/089/558/380/large/zhang-zhiyun-zhang-zhiyun-1-1.jpg?1751300605"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/089/558/382/large/zhang-zhiyun-zhang-zhiyun-2-1.jpg?1751300608"
+                }
+            ]
+        },
+        {
+            title:"PhotoShop Texturing in Maya",
+            categories:["modeling"],
+            description:`This project focuses on the unwrapping and texturing of a realistic beachside sushi house using Maya and Photoshop. Working from a school-provided 3D model, I independently completed the UV unwrapping and developed the textures to create a convincing real-life visual style.<br>
+            The project explores environmental texturing, material definition, and surface detail, with the goal of bringing the model to life through a cohesive and immersive seaside setting.<br><br>
+            <strong>Resources:</strong><br>
+            The 3D model was provided by the school, while image resources for the textures were sourced online.`,
+            thumb:"https://cdna.artstation.com/p/assets/images/images/088/759/546/smaller_square/zhang-zhiyun-screenshot-2025-06-05-151741.jpg?1749108201",
+            images:[
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/088/759/546/medium/zhang-zhiyun-screenshot-2025-06-05-151741.jpg?1749108201"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/088/759/548/large/zhang-zhiyun-screenshot-2025-06-05-151806.jpg?1749108203"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/088/759/550/large/zhang-zhiyun-screenshot-2025-06-05-152006.jpg?1749108206"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/088/759/544/large/zhang-zhiyun-screenshot-2025-06-05-152243.jpg?1749108198"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/088/759/551/large/zhang-zhiyun-screenshot-2025-06-05-152056.jpg?1749108209"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/088/759/553/large/zhang-zhiyun-screenshot-2025-06-05-152147.jpg?1749108213"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/088/820/339/large/zhang-zhiyun-233971r-zhang-zhiyun-a2c.jpg?1749245435"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/088/820/341/large/zhang-zhiyun-233971r-zhang-zhiyun-a2t1.jpg?1749245442"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/088/820/344/large/zhang-zhiyun-233971r-zhang-zhiyun-a2h.jpg?1749245448"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/088/820/346/large/zhang-zhiyun-233971r-zhang-zhiyun-a2o.jpg?1749245455"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/088/820/350/large/zhang-zhiyun-233971r-zhang-zhiyun-a2p.jpg?1749245462"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/087/519/754/large/zhang-zhiyun-233971r-zhangzhiyun-a2t.jpg?1746004314"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/091/348/902/large/zhang-zhiyun-2025-08-30-173824.webp?1756546733"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/091/348/904/large/zhang-zhiyun-2025-08-30-173716.webp?1756546736"
+                },
+                
+            ]
+        },
+        {
+            title:" Mandala Art",
+            categories:[],
+            thumb:"https://cdnb.artstation.com/p/assets/images/images/087/319/543/smaller_square/zhang-zhiyun-20240322173925.jpg?1745479199",
+            images:[
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/087/319/543/large/zhang-zhiyun-20240322173925.jpg?1745479199"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/087/319/497/large/zhang-zhiyun-20240322172849.jpg?1745479132"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/087/319/503/large/zhang-zhiyun-20240322172850.jpg?1745479136"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/087/319/505/large/zhang-zhiyun-20240322172851.jpg?1745479140"
+                },
+                {
+                    src:"https://cdnb.artstation.com/p/assets/images/images/087/319/511/large/zhang-zhiyun-20240322172852.jpg?1745479144"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/087/319/520/large/zhang-zhiyun-20240322172853.jpg?1745479152"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/087/319/550/large/zhang-zhiyun-20240322172852.jpg?1745479236"
+                },
+                {
+                    src:"https://cdna.artstation.com/p/assets/images/images/087/319/588/large/zhang-zhiyun-202403221728521.jpg?1745479338"
+                }
+            ]
+        }
+      ];
+
+    const categoryLabels = {
+      all: "ALL",
+      environment: "ENVIRONMENT",
+      modeling: "3D MODELING AND TEXTURING",
+      character: "CHARACTER AND HUMAN",
+      xieyi: "XIEYI"
+    };
+
+    let currentCategory = "all";
+    let currentProjectIndex = 0;
+    let lightboxImages = [];
+    let lightboxIndex = 0;
+
+    function isVideoFile(src) {
+      return /\.(mp4|webm|ogg)(\?|$)/i.test(src);
+    }
+
+    function getProjectIndexes(category) {
+      if (category === "all") {
+        return projects.map(function (_, index) {
+          return index;
+        });
+      }
+
+      return projects
+        .map(function (project, index) {
+          return project.categories.includes(category) ? index : null;
+        })
+        .filter(function (index) {
+          return index !== null;
+        });
+    }
+
+    function setMode(mode) {
+      document.body.classList.remove("main-mode", "gallery-mode", "project-mode");
+      document.body.classList.add(mode);
+    }
+
+    function setActiveLink(activeLink) {
+      const links = [
+        "mainLink",
+        "allLink",
+        "environmentLink",
+        "modelingLink",
+        "characterLink",
+        "xieyiLink"
+      ];
+
+      links.forEach(function (linkId) {
+        document.getElementById(linkId).classList.remove("active");
+      });
+
+      if (activeLink === "main") document.getElementById("mainLink").classList.add("active");
+      if (activeLink === "all") document.getElementById("allLink").classList.add("active");
+      if (activeLink === "environment") document.getElementById("environmentLink").classList.add("active");
+      if (activeLink === "modeling") document.getElementById("modelingLink").classList.add("active");
+      if (activeLink === "character") document.getElementById("characterLink").classList.add("active");
+      if (activeLink === "xieyi") document.getElementById("xieyiLink").classList.add("active");
+    }
+
+    function showMain() {
+      setMode("main-mode");
+      setActiveLink("main");
+      window.scrollTo(0, 0);
+    }
+
+    function showGallery(category) {
+      currentCategory = category;
+      renderGallery(category);
+      setMode("gallery-mode");
+      setActiveLink(category);
+      window.scrollTo(0, 0);
+    }
+
+    function showAll() {
+      showGallery("all");
+    }
+
+    function showEnvironment() {
+      showGallery("environment");
+    }
+
+    function showModeling() {
+      showGallery("modeling");
+    }
+
+    function showCharacter() {
+      showGallery("character");
+    }
+
+    function showXieyi() {
+      showGallery("xieyi");
+    }
+
+    function showCurrentGallery() {
+      showGallery(currentCategory);
+    }
+
+    function renderGallery(category) {
+      const gallery = document.getElementById("gallery");
+      const emptyGallery = document.getElementById("emptyGallery");
+      const projectIndexes = getProjectIndexes(category);
+
+      gallery.innerHTML = "";
+
+      if (projectIndexes.length === 0) {
+        emptyGallery.style.display = "block";
+        return;
+      }
+
+      emptyGallery.style.display = "none";
+
+      projectIndexes.forEach(function (projectIndex) {
+        const project = projects[projectIndex];
+        const card = document.createElement("div");
+
+        card.className = "gallery-card";
+        card.innerHTML = `
+          <img src="${project.thumb}" alt="${project.title}">
+          <div class="gallery-title">${project.title}</div>
+        `;
+
+        card.onclick = function () {
+          openProject(projectIndex);
+        };
+
+        gallery.appendChild(card);
+      });
+    }
+
+    function openProject(index) {
+      currentProjectIndex = index;
+      const project = projects[index];
+
+      document.getElementById("backButton").textContent =
+        "← Back to " + categoryLabels[currentCategory];
+
+      document.getElementById("projectTitle").textContent = project.title;
+      document.getElementById("projectDescription").innerHTML =
+        project.description || "A selected artwork project showcasing visual design, composition, and creative development.";
+
+      const projectImages = document.getElementById("projectImages");
+      projectImages.innerHTML = "";
+
+      project.images.forEach(function (item, itemIndex) {
+        const block = document.createElement("section");
+        const isVideo = item.type === "video" || isVideoFile(item.src);
+        const captionHTML = item.caption
+          ? `<p class="project-caption">${item.caption}</p>`
+          : "";
+
+        block.className = "project-artwork";
+
+        if (isVideo) {
+          block.innerHTML = `
+            <video class="project-video" controls playsinline preload="metadata">
+              <source src="${item.src}" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            ${captionHTML}
+          `;
+        } else {
+          block.innerHTML = `
+            <img src="${item.src}" alt="${item.caption || project.title}">
+            ${captionHTML}
+          `;
+
+          block.querySelector("img").onclick = function () {
+            openProjectLightbox(itemIndex);
+          };
+        }
+
+        projectImages.appendChild(block);
+      });
+
+      setMode("project-mode");
+      setActiveLink(currentCategory);
+      window.scrollTo(0, 0);
+    }
+
+    function getCurrentCategoryProjectIndexes() {
+      const currentList = getProjectIndexes(currentCategory);
+
+      if (currentList.includes(currentProjectIndex)) {
+        return currentList;
+      }
+
+      return getProjectIndexes("all");
+    }
+
+    function openNextProject() {
+      const list = getCurrentCategoryProjectIndexes();
+      const currentPosition = list.indexOf(currentProjectIndex);
+      const nextPosition = (currentPosition + 1) % list.length;
+
+      openProject(list[nextPosition]);
+    }
+
+    function openPreviousProject() {
+      const list = getCurrentCategoryProjectIndexes();
+      const currentPosition = list.indexOf(currentProjectIndex);
+      const previousPosition = (currentPosition - 1 + list.length) % list.length;
+
+      openProject(list[previousPosition]);
+    }
+
+    function openMainLightbox(index) {
+      const mainImages = projects[0].images
+        .filter(function (item) {
+          return !(item.type === "video" || isVideoFile(item.src));
+        })
+        .map(function (item) {
+          return item.src;
+        });
+
+      openLightbox(mainImages, index);
+    }
+
+    function openProjectLightbox(clickedImageIndex) {
+      const project = projects[currentProjectIndex];
+      const imageOnlyItems = project.images.filter(function (item) {
+        return !(item.type === "video" || isVideoFile(item.src));
+      });
+
+      const imageSources = imageOnlyItems.map(function (item) {
+        return item.src;
+      });
+
+      const clickedImageSource = project.images[clickedImageIndex].src;
+      const realIndex = imageSources.indexOf(clickedImageSource);
+
+      openLightbox(imageSources, realIndex < 0 ? 0 : realIndex);
+    }
+
+    function openLightbox(images, index) {
+      lightboxImages = images;
+      lightboxIndex = index;
+
+      document.getElementById("lightbox").classList.add("active");
+      updateLightbox();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("active");
+    }
+
+    function updateLightbox() {
+      if (lightboxImages.length === 0) return;
+
+      document.getElementById("lightbox-img").src = lightboxImages[lightboxIndex];
+      document.getElementById("counter").textContent =
+        `image ${lightboxIndex + 1} of ${lightboxImages.length}`;
+    }
+
+    function nextLightboxImage() {
+      if (lightboxImages.length === 0) return;
+
+      lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+      updateLightbox();
+    }
+
+    function previousLightboxImage() {
+      if (lightboxImages.length === 0) return;
+
+      lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+      updateLightbox();
+    }
+
+    document.addEventListener("keydown", function(event) {
+      if (event.key === "Escape") closeLightbox();
+
+      if (event.key === "ArrowRight") {
+        if (document.getElementById("lightbox").classList.contains("active")) {
+          nextLightboxImage();
+        } else if (document.body.classList.contains("project-mode")) {
+          openNextProject();
+        }
+      }
+
+      if (event.key === "ArrowLeft") {
+        if (document.getElementById("lightbox").classList.contains("active")) {
+          previousLightboxImage();
+        } else if (document.body.classList.contains("project-mode")) {
+          openPreviousProject();
+        }
+      }
+    });
+
+    renderGallery("all");
+  </script>
+</body>
+</html>
